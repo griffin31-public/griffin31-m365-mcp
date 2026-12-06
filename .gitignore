@@ -1,0 +1,34 @@
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# secrets and local config
+.env
+.env.*
+!.env.example
+config.json
+*.local.json
+
+# certificates and keys
+*.pem
+*.key
+*.crt
+*.cer
+*.pfx
+*.p12
+*.der
+certs/
+
+# runtime data: token caches, backups, audit logs
+.griffin31-m365-mcp/
+backups/
+changes/
+token-cache.json
+tenant.json
+
+# OS / editor
+.DS_Store
+*.log
+.vscode/
+.idea/

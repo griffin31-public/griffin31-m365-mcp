@@ -1,0 +1,16 @@
+{
+  "tenantId": "<TENANT_ID>",
+  "authMode": "certificate",
+  "allowWrites": false,
+  "changeTtlMinutes": 15,
+  "readApp": {
+    "clientId": "<READ_APP_CLIENT_ID>",
+    "certificatePath": "/secure/path/read.crt",
+    "privateKeyPath": "/secure/path/read.key"
+  },
+  "adminApp": {
+    "clientId": "<ADMIN_APP_CLIENT_ID>",
+    "certificatePath": "/secure/path/admin.crt",
+    "privateKeyPath": "/secure/path/admin.key"
+  }
+}

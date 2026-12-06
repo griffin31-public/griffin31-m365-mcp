@@ -1,0 +1,50 @@
+{
+  "name": "griffin31-m365-mcp",
+  "version": "0.1.0",
+  "description": "Griffin31 M365 MCP: a skeleton MCP server for safe Microsoft 365 admin work (Entra, Conditional Access, Intune, SharePoint, Defender) with tenant isolation, two-step approval and automatic backups.",
+  "type": "module",
+  "bin": {
+    "griffin31-m365-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "microsoft-365",
+    "entra",
+    "conditional-access",
+    "intune",
+    "defender",
+    "microsoft-graph",
+    "griffin31"
+  ],
+  "homepage": "https://griffin31.com",
+  "license": "MIT",
+  "author": "Griffin31 and contributors",
+  "dependencies": {
+    "@azure/msal-node": "^7.2.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.5"
+  }
+}

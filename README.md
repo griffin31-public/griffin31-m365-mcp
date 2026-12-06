@@ -2,7 +2,7 @@
 
 **Safe Microsoft 365 admin from your AI assistant. Read freely, change only with approval, always with a backup.**
 
-An open-source [Model Context Protocol](https://modelcontextprotocol.io) server by [Griffin31](https://griffin31.com) for Microsoft Entra ID, Conditional Access, Intune, SharePoint and Microsoft Defender, built on Microsoft Graph.
+An open-source [Model Context Protocol](https://modelcontextprotocol.io) server by [Griffin31](https://www.griffin31.com) for Microsoft Entra ID, Conditional Access, Intune, SharePoint and Microsoft Defender, built on Microsoft Graph.
 
 > [!IMPORTANT]
 > **Status: skeleton, not production-ready.** This is a starter kit. The safety core works and is tested (tenant isolation, two-step approval, backups and restore, two auth modes), but it ships with only a few example tools. We run a much larger, heavily customized version ourselves. Rather than publish our personal setup, we're opening the core so we can build the rest together. **Contributions are welcome.** See [CONTRIBUTING.md](CONTRIBUTING.md) and the [roadmap](#roadmap).
@@ -156,9 +156,9 @@ Open an issue before you start on a big one, so we can agree on the shape.
 
 ## Check your tenant against these controls
 
-This server lets an assistant read and change settings. It doesn't tell you **which** settings matter. [Griffin31](https://griffin31.com) continuously checks your Microsoft 365 tenant against a large catalog of security recommendations (Conditional Access, Intune, Defender, SharePoint, Exchange and more), maps them to frameworks such as CIS, and tells you what to fix first.
+This server lets an assistant read and change settings. It doesn't tell you **which** settings matter. [Griffin31](https://www.griffin31.com) continuously checks your Microsoft 365 tenant against a large catalog of security recommendations (Conditional Access, Intune, Defender, SharePoint, Exchange and more), maps them to frameworks such as CIS, and tells you what to fix first.
 
-**[Check your tenant at griffin31.com →](https://griffin31.com)**
+**[Check your tenant at www.griffin31.com →](https://www.griffin31.com)**
 
 ## Related: Argus
 

@@ -13,6 +13,13 @@ const top = z.number().int().min(1).max(500).default(50).describe("Maximum items
 const filter = z.string().optional().describe("OData $filter, e.g. accountEnabled eq false");
 const reason = z.string().min(3).describe("Why this change is made. Saved in the audit log.");
 
+/**
+ * Builds a tool's input schema and tells clients that no other arguments exist.
+ * @param shape - the tool's arguments
+ * @returns the input schema
+ */
+const input = <S extends z.ZodRawShape>(shape: S) => z.object(shape).meta({ additionalProperties: false });
+
 /** Read-only annotation shared by every read tool. */
 const READ = { readOnlyHint: true, openWorldHint: true } as const;
 const PLAN = { readOnlyHint: true, openWorldHint: true } as const; // plans write nothing to the tenant
@@ -33,10 +40,10 @@ export function registerTools(server: McpServer, s: TenantSession): ToolList {
     description: string,
     shape: S,
     annotations: Json,
-    run: (args: z.objectOutputType<S, z.ZodTypeAny> & { tenantId: string }) => Promise<unknown>,
+    run: (args: z.infer<z.ZodObject<S & { tenantId: typeof tenantId }>>) => Promise<unknown>,
   ) {
     (group === "read" ? read : write).push(name);
-    server.registerTool(name, { description, inputSchema: { tenantId, ...shape }, annotations }, (async (args: Json) => {
+    server.registerTool(name, { description, inputSchema: input({ tenantId, ...shape }), annotations }, (async (args: Json) => {
       try {
         s.assertTenant(args.tenantId);
         return ok(await run(args as never));
@@ -68,7 +75,7 @@ export function registerTools(server: McpServer, s: TenantSession): ToolList {
       "auth_sign_in",
       {
         description: 'Delegated mode: start a device-code sign-in. Returns the message to show the user (URL + code). Use scope "admin" only right before applying an approved change.',
-        inputSchema: { tenantId, scope: z.enum(["read", "admin"]).default("read") },
+        inputSchema: input({ tenantId, scope: z.enum(["read", "admin"]).default("read") }),
       },
       async (args) => {
         try {
@@ -148,7 +155,7 @@ export function registerTools(server: McpServer, s: TenantSession): ToolList {
     "write",
     "ca_plan_create_policy",
     "PLAN a new Conditional Access policy. Writes nothing; returns a change ID and diff. If state is not given it is set to report-only.",
-    { policy: z.record(z.unknown()).describe("conditionalAccessPolicy JSON"), reason },
+    { policy: z.looseObject({}).describe("conditionalAccessPolicy JSON"), reason },
     PLAN,
     async (a) => {
       const policy = { ...(a.policy as Json) };
@@ -166,7 +173,7 @@ export function registerTools(server: McpServer, s: TenantSession): ToolList {
     "write",
     "ca_plan_update_policy",
     "PLAN a change to a Conditional Access policy (partial JSON, PATCH semantics). Writes nothing; returns a change ID and diff.",
-    { policyId: z.string(), patch: z.record(z.unknown()), reason },
+    { policyId: z.string(), patch: z.looseObject({}), reason },
     PLAN,
     async (a) => {
       return s.changes.planUpdate("ca_policy", a.policyId, a.patch as Json, a.reason, caWarnings);
@@ -186,7 +193,7 @@ export function registerTools(server: McpServer, s: TenantSession): ToolList {
     "write",
     "intune_plan_update_compliance_policy",
     "PLAN a change to an Intune device compliance policy (partial JSON). @odata.type is added for you. Writes nothing; returns a change ID and diff.",
-    { policyId: z.string(), patch: z.record(z.unknown()), reason },
+    { policyId: z.string(), patch: z.looseObject({}), reason },
     PLAN,
     async (a) => s.changes.planUpdate("intune_compliance_policy", a.policyId, a.patch as Json, a.reason),
   );
